@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediScan AI | Personal Health Intelligence</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="brand">
+    <span class="brand-icon">✚</span>
+    <span>MediScan <b>AI</b></span>
+  </div>
+
+  <div class="profile">
+    <div class="avatar">P</div>
+    <div>
+      <b>Demo Patient</b>
+      <small>Personal health space</small>
+    </div>
+  </div>
+
+  <nav>
+    <button class="nav active" data-page="overview">▦ <span>Overview</span></button>
+    <button class="nav" data-page="reports">▤ <span>My reports</span></button>
+    <button class="nav" data-page="timeline">⌁ <span>Health timeline</span></button>
+    <button class="nav" data-page="trust">✓ <span>Trust & verification</span></button>
+    <button class="nav" data-page="doctor">♡ <span>Doctor visit brief</span></button>
+  </nav>
+
+  <div class="sidebar-note">
+    <span class="pulse"></span> Prototype mode
+    <br><small>Sample data only</small>
+  </div>
+</aside>
+
+<main class="main">
+
+<header class="topbar">
+  <div>
+    <span class="eyebrow">PERSONAL HEALTH INTELLIGENCE</span>
+    <h1 id="pageTitle">Your health overview</h1>
+  </div>
+
+  <div class="top-actions">
+    <span class="privacy">🔒 Private demo workspace</span>
+    <button class="btn primary" id="uploadTop">＋ Upload report</button>
+  </div>
+</header>
+
+<!-- OVERVIEW -->
+<section class="page active" id="overview">
+
+  <div class="welcome">
+    <div>
+      <span class="eyebrow light">YOUR RECORDS, CONNECTED</span>
+      <h2>Understand the story<br>behind your reports.</h2>
+      <p>
+        MediScan organizes report data, checks it against the source,
+        and helps you track changes over time.
+      </p>
+      <button class="btn white" id="startUpload">
+        Upload a report →
+      </button>
+    </div>
+
+    <div class="welcome-art">
+      <div class="orbit orbit1"></div>
+      <div class="orbit orbit2"></div>
+      <div class="doc-art">
+        ✚
+        <small>REPORT<br>INSIGHTS</small>
+      </div>
+      <div class="floating f1">✓ Source checked</div>
+      <div class="floating f2">⌁ Timeline ready</div>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <h3>At a glance</h3>
+      <p>Illustrative values from fictional sample reports</p>
+    </div>
+    <span class="tag">DEMO DATA</span>
+  </div>
+
+  <div class="stats">
+    <article class="stat">
+      <div class="stat-icon blue">▤</div>
+      <small>Reports in history</small>
+      <strong id="reportCount">3</strong>
+      <span class="muted">Across 3 dates</span>
+    </article>
+
+    <article class="stat">
+      <div class="stat-icon teal">⌁</div>
+      <small>Tracked parameters</small>
+      <strong>8</strong>
+      <span class="muted">Structured results</span>
+    </article>
+
+    <article class="stat">
+      <div class="stat-icon amber">✓</div>
+      <small>Needs review</small>
+      <strong>1</strong>
+      <span class="muted">Sample flagged result</span>
+    </article>
+
+    <article class="stat">
+      <div class="stat-icon violet">◷</div>
+      <small>Last report</small>
+      <strong class="date-stat">Jun 2026</strong>
+      <span class="muted">Sample report date</span>
+    </article>
+  </div>
+
+  <div class="content-grid">
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Health timeline</h3>
+          <p>Hemoglobin across sample reports</p>
+        </div>
+        <span class="tag teal-tag">TREND VIEW</span>
+      </div>
+
+      <canvas id="overviewChart" height="115"></canvas>
+
+      <div class="insight">
+        <span>✦</span>
+        <div>
+          <b>What changed?</b>
+          <p>
+            Sample values increased from 12.5 to 13.5 g/dL.
+            This describes recorded measurements only; it is not a diagnosis.
+          </p>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Latest report snapshot</h3>
+          <p>Sample · June 2026</p>
+        </div>
+        <span class="dot-status">● Demo</span>
+      </div>
+
+      <div class="result-row">
+        <div>
+          <b>Hemoglobin</b>
+          <small>13.5 g/dL · range 12–16</small>
+        </div>
+        <span class="status normal">In range</span>
+      </div>
+
+      <div class="result-row">
+        <div>
+          <b>Vitamin D</b>
+          <small>18 ng/mL · range 30–100</small>
+        </div>
+        <span class="status review">Below range</span>
+      </div>
+
+      <div class="result-row">
+        <div>
+          <b>Platelets</b>
+          <small>250 × 10³/µL · range 150–400</small>
+        </div>
+        <span class="status normal">In range</span>
+      </div>
+
+      <button class="text-btn" data-go="trust">
+        Review source verification →
+      </button>
+    </article>
+
+  </div>
+</section>
+
+<!-- REPORTS -->
+<section class="page" id="reports">
+
+  <div class="section-head">
+    <div>
+      <h3>Your report library</h3>
+      <p>Keep reports organized by date and source.</p>
+    </div>
+    <button class="btn primary" id="uploadReports">＋ Add report</button>
+  </div>
+
+  <div class="panel upload-panel" id="dropZone">
+    <div class="upload-symbol">↑</div>
+    <h3>Upload a medical report</h3>
+    <p>
+      Choose a PDF, JPG or PNG. This prototype previews the filename;
+      it does not send documents to a medical AI service.
+    </p>
+
+    <label class="btn primary" for="fileInput">Choose file</label>
+    <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg" hidden>
+
+    <div id="fileMessage" class="file-message"></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <h3>Previous reports</h3>
+        <p>Fictional sample records for demonstration</p>
+      </div>
+    </div>
+    <div id="reportList"></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="page" id="timeline">
+
+  <div class="section-head">
+    <div>
+      <h3>Health timeline</h3>
+      <p>Compare the same parameter across compatible records.</p>
+    </div>
+    <span class="tag">SAMPLE DATA</span>
+  </div>
+
+  <div class="panel">
+    <div class="panel-head">
+      <div>
+        <h3>Hemoglobin history</h3>
+        <p>g/dL · illustrative sample results</p>
+      </div>
+      <span class="status normal">3 records</span>
+    </div>
+    <canvas id="timelineChart" height="115"></canvas>
+  </div>
+
+  <div class="panel">
+    <h3>What the timeline tells you</h3>
+    <p class="body-copy">
+      The sample records show 12.5, 13.0 and 13.5 g/dL on three dates.
+      The interface reports numerical changes but does not infer a diagnosis.
+    </p>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="page" id="trust">
+
+  <div class="section-head">
+    <div>
+      <h3>Trust & verification</h3>
+      <p>Every extracted value should be traceable to its original report.</p>
+    </div>
+    <span class="tag teal-tag">EVIDENCE FIRST</span>
+  </div>
+
+  <div class="panel">
+    <div class="notice">
+      <b>How verification works</b>
+      <p>
+        A production version should compare OCR output with the source page,
+        validate units and reference intervals, and ask a person to confirm
+        uncertain readings. These rows are manually prepared demo data.
+      </p>
+    </div>
+
+    <div class="verification-table">
+      <div class="vrow vhead">
+        <span>Parameter</span>
+        <span>Extracted value</span>
+        <span>Source</span>
+        <span>Review status</span>
+      </div>
+
+      <div class="vrow">
+        <b>Hemoglobin</b>
+        <span>13.5 g/dL</span>
+        <span>Sample page 1</span>
+        <span class="status normal">Demo checked</span>
+      </div>
+
+      <div class="vrow">
+        <b>Vitamin D</b>
+        <span>18 ng/mL</span>
+        <span>Sample page 1</span>
+        <span class="status review">Confirm source</span>
+      </div>
+
+      <div class="vrow">
+        <b>Platelets</b>
+        <span>250 × 10³/µL</span>
+        <span>Sample page 1</span>
+        <span class="status normal">Demo checked</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h3>Verification checklist</h3>
+    <div class="checkline">✓ Correct test name matched</div>
+    <div class="checkline">✓ Unit retained from report</div>
+    <div class="checkline">✓ Laboratory reference interval retained</div>
+    <div class="checkline pending">! Uncertain values require human review</div>
+  </div>
+</section>
+
+<!-- DOCTOR BRIEF -->
+<section class="page" id="doctor">
+
+  <div class="section-head">
+    <div>
+      <h3>Doctor visit brief</h3>
+      <p>A structured starting point for a conversation with your doctor.</p>
+    </div>
+    <button class="btn primary" id="downloadBrief">↓ Download brief</button>
+  </div>
+
+  <div class="panel brief" id="briefContent">
+
+    <div class="brief-top">
+      <div class="brand-mark">✚</div>
+      <div>
+        <span class="eyebrow">MEDISCAN AI · SAMPLE</span>
+        <h2>Appointment preparation brief</h2>
+        <p>Prepared from fictional demonstration records</p>
+      </div>
+    </div>
+
+    <hr>
+
+    <h3>Records included</h3>
+    <p>January 2026, March 2026 and June 2026 sample reports.</p>
+
+    <h3>Items to discuss</h3>
+    <ul>
+      <li>Review the Vitamin D result of 18 ng/mL against the laboratory's printed interval of 30–100 ng/mL.</li>
+      <li>Ask whether follow-up testing is appropriate in your health context.</li>
+      <li>Confirm values and units against the original reports.</li>
+    </ul>
+
+    <h3>Questions you may ask</h3>
+    <ul>
+      <li>What do these results mean in the context of my health history?</li>
+      <li>Are the changes between reports clinically meaningful?</li>
+      <li>Do I need any follow-up tests?</li>
+    </ul>
+
+    <div class="disclaimer">
+      This is an organizational aid, not a diagnosis or treatment recommendation.
+      Discuss medical decisions with a qualified healthcare professional.
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  © 2026 MediScan AI Prototype
+  <span>Sample data only · Not for medical decisions</span>
+</footer>
+
+</main>
+
+<script src="jss.js"></script>
+</body>
+</html>
