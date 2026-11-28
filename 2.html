@@ -1,0 +1,661 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediScan AI | Patient Health Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f3f7fb;
+    color: #172b4d;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 17px;
+    background: #087f8c;
+    color: white;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #05636d;
+}
+
+.login-page {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#092c45,#087f8c);
+}
+
+.login-box {
+    background: white;
+    padding: 35px;
+    border-radius: 18px;
+    width: 360px;
+    box-shadow: 0 10px 40px #001d2c55;
+}
+
+.login-box h1 {
+    color: #087f8c;
+    margin-bottom: 10px;
+}
+
+.login-box p {
+    color: #64748b;
+    margin-bottom: 22px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0 16px;
+    border: 1px solid #d5e0e9;
+    border-radius: 8px;
+}
+
+.login-box button {
+    width: 100%;
+}
+
+.demo {
+    font-size: 12px;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+#dashboard {
+    display: none;
+}
+
+header {
+    background: #092c45;
+    color: white;
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h2 span {
+    color: #42d6ce;
+}
+
+.layout {
+    display: flex;
+    min-height: calc(100vh - 65px);
+}
+
+.sidebar {
+    width: 225px;
+    background: white;
+    padding: 25px 15px;
+    border-right: 1px solid #e2e8f0;
+}
+
+.sidebar button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    color: #475569;
+    margin-bottom: 9px;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #e5f5f5;
+    color: #087f8c;
+}
+
+.main {
+    flex: 1;
+    padding: 30px;
+    min-width: 0;
+}
+
+.welcome {
+    margin-bottom: 25px;
+}
+
+.welcome p {
+    color: #64748b;
+    margin-top: 7px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 16px;
+    margin-bottom: 25px;
+}
+
+.card, .panel {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    box-shadow: 0 3px 14px #16334a0d;
+    margin-bottom: 18px;
+}
+
+.card h2 {
+    color: #087f8c;
+    font-size: 27px;
+    margin: 12px 0 5px;
+}
+
+.card p, .muted {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.panel h3 {
+    margin-bottom: 18px;
+}
+
+.profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 18px;
+}
+
+.detail {
+    padding: 13px;
+    background: #f5f9fc;
+    border-radius: 9px;
+}
+
+.detail small {
+    display: block;
+    color: #64748b;
+    margin-bottom: 7px;
+}
+
+.detail strong {
+    overflow-wrap: anywhere;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+th, td {
+    text-align: left;
+    padding: 14px 12px;
+    border-bottom: 1px solid #e7edf3;
+    font-size: 13px;
+}
+
+th {
+    background: #f2f8fa;
+    color: #087f8c;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+.tag {
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #e1f6ed;
+    color: #14804a;
+}
+
+.tag.high {
+    background: #fff1db;
+    color: #a65c00;
+}
+
+.visit {
+    border-left: 3px solid #0b9ba3;
+    padding: 5px 0 18px 18px;
+    margin-left: 6px;
+}
+
+.visit h4 {
+    margin-bottom: 6px;
+}
+
+.visit p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+footer {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 12px;
+    padding: 25px;
+}
+
+@media(max-width:850px) {
+    .cards {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        display: flex;
+        overflow-x: auto;
+        padding: 10px;
+    }
+
+    .sidebar button {
+        min-width: 130px;
+        margin: 0 5px;
+    }
+
+    .main {
+        padding: 18px;
+    }
+}
+
+@media(max-width:500px) {
+    .cards, .profile-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 15px;
+    }
+
+    header h2 {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+<div class="login-page" id="loginPage">
+    <div class="login-box">
+        <h1>✚ MediScan AI</h1>
+        <p>Your personal medical history, all in one place.</p>
+
+        <form onsubmit="login(event)">
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="patient@mediscan.com" required>
+
+            <label>Password</label>
+            <input type="password" id="password"
+                   placeholder="Enter password" required>
+
+            <button type="submit">Login to Patient Portal</button>
+        </form>
+
+        <div class="demo">
+            <b>Prototype login:</b><br>
+            Email: patient@mediscan.com<br>
+            Password: patient123
+        </div>
+    </div>
+</div>
+
+
+<!-- PATIENT DASHBOARD -->
+<div id="dashboard">
+
+<header>
+    <h2>✚ MediScan <span>AI</span></h2>
+    <div>
+        <span id="headerName">Patient</span>
+        &nbsp;
+        <button onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<div class="layout">
+
+<aside class="sidebar">
+    <button class="active" onclick="showSection('overview',this)">⌂ Overview</button>
+    <button onclick="showSection('profile',this)">♙ Personal Details</button>
+    <button onclick="showSection('hospitals',this)">✚ Hospitals Visited</button>
+    <button onclick="showSection('reports',this)">▤ Medical Reports</button>
+    <button onclick="showSection('medicines',this)">💊 Medications</button>
+    <button onclick="showSection('history',this)">◷ Medical Timeline</button>
+    <button onclick="showSection('emergency',this)">♡ Emergency Details</button>
+</aside>
+
+
+<main class="main">
+
+<!-- OVERVIEW -->
+<section id="overview" class="section active">
+
+<div class="welcome">
+    <h1>Welcome back, <span class="patientName"></span> 👋</h1>
+    <p>Your personal health records and medical journey.</p>
+</div>
+
+<div class="cards">
+    <div class="card">
+        <p>Hospitals Visited</p>
+        <h2>3</h2>
+        <p>Saved in your history</p>
+    </div>
+
+    <div class="card">
+        <p>Medical Reports</p>
+        <h2>8</h2>
+        <p>Available in your records</p>
+    </div>
+
+    <div class="card">
+        <p>Current Medications</p>
+        <h2>2</h2>
+        <p>Sample patient records</p>
+    </div>
+
+    <div class="card">
+        <p>Last Checkup</p>
+        <h2 style="font-size:20px">12 Nov</h2>
+        <p>2026</p>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Patient Information</h3>
+    <div class="profile-grid">
+        <div class="detail"><small>Patient Name</small><strong class="patientName"></strong></div>
+        <div class="detail"><small>Patient ID</small><strong>MS-2026-001</strong></div>
+        <div class="detail"><small>Blood Group</small><strong>B+</strong></div>
+        <div class="detail"><small>Age</small><strong>24 Years</strong></div>
+    </div>
+</div>
+
+<div class="panel">
+    <h3>Recent Hospital Visit</h3>
+    <h4>City Care Hospital</h4>
+    <p class="muted">12 November 2026 | General Medicine</p>
+    <br>
+    <p>Doctor: Dr. Ananya Sharma</p>
+    <p class="muted">Routine health checkup – sample record.</p>
+</div>
+
+</section>
+
+
+<!-- PERSONAL DETAILS -->
+<section id="profile" class="section">
+    <h1>Personal Details</h1>
+    <p class="muted">Your registered patient information.</p>
+    <br>
+
+    <div class="panel">
+        <div class="profile-grid">
+            <div class="detail"><small>Full Name</small><strong class="patientName"></strong></div>
+            <div class="detail"><small>Date of Birth</small><strong>15 August 2002</strong></div>
+            <div class="detail"><small>Age</small><strong>24 Years</strong></div>
+            <div class="detail"><small>Gender</small><strong>Female</strong></div>
+            <div class="detail"><small>Blood Group</small><strong>B Positive (B+)</strong></div>
+            <div class="detail"><small>Phone</small><strong>+91 98765 43210</strong></div>
+            <div class="detail"><small>Email</small><strong>patient@mediscan.com</strong></div>
+            <div class="detail"><small>Address</small><strong>Indore, Madhya Pradesh</strong></div>
+            <div class="detail"><small>Patient ID</small><strong>MS-2026-001</strong></div>
+            <div class="detail"><small>Registered On</small><strong>01 January 2026</strong></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- HOSPITAL HISTORY -->
+<section id="hospitals" class="section">
+    <h1>Hospitals Visited</h1>
+    <p class="muted">A record of hospitals and doctors you have visited.</p>
+    <br>
+
+    <div class="panel">
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Hospital</th>
+                <th>Doctor</th>
+                <th>Department</th>
+                <th>Visit Date</th>
+                <th>Purpose</th>
+            </tr>
+            <tr>
+                <td>City Care Hospital</td>
+                <td>Dr. Ananya Sharma</td>
+                <td>General Medicine</td>
+                <td>12 Nov 2026</td>
+                <td>Health Checkup</td>
+            </tr>
+            <tr>
+                <td>Apollo Hospital</td>
+                <td>Dr. Rahul Mehta</td>
+                <td>Cardiology</td>
+                <td>20 Aug 2026</td>
+                <td>Heart Checkup</td>
+            </tr>
+            <tr>
+                <td>LifeLine Clinic</td>
+                <td>Dr. Priya Verma</td>
+                <td>General Medicine</td>
+                <td>05 Mar 2026</td>
+                <td>Routine Consultation</td>
+            </tr>
+        </table>
+        </div>
+    </div>
+</section>
+
+
+<!-- REPORTS -->
+<section id="reports" class="section">
+    <h1>Medical Reports</h1>
+    <p class="muted">Your previous laboratory and diagnostic records.</p>
+    <br>
+
+    <div class="panel">
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Report</th>
+                <th>Hospital</th>
+                <th>Date</th>
+                <th>Result</th>
+            </tr>
+            <tr>
+                <td>Complete Blood Count (CBC)</td>
+                <td>City Care Hospital</td>
+                <td>12 Nov 2026</td>
+                <td><span class="tag">Sample record</span></td>
+            </tr>
+            <tr>
+                <td>Vitamin D Test</td>
+                <td>Apollo Hospital</td>
+                <td>20 Aug 2026</td>
+                <td><span class="tag high">Review needed</span></td>
+            </tr>
+            <tr>
+                <td>Thyroid Profile</td>
+                <td>LifeLine Clinic</td>
+                <td>05 Mar 2026</td>
+                <td><span class="tag">Sample record</span></td>
+            </tr>
+        </table>
+        </div>
+        <br>
+        <label>Choose a report file (frontend preview only)</label>
+        <input type="file" id="reportFile" accept=".pdf,.png,.jpg,.jpeg">
+        <p class="muted" id="fileName">No file selected.</p>
+    </div>
+</section>
+
+
+<!-- MEDICATIONS -->
+<section id="medicines" class="section">
+    <h1>Medications</h1>
+    <p class="muted">Sample medication history. Verify medicines with your doctor.</p>
+    <br>
+
+    <div class="panel">
+        <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Medicine</th>
+                <th>Purpose</th>
+                <th>Prescribed By</th>
+                <th>Status</th>
+            </tr>
+            <tr>
+                <td>Medicine A</td>
+                <td>Sample entry</td>
+                <td>Dr. Ananya Sharma</td>
+                <td><span class="tag">Historical</span></td>
+            </tr>
+            <tr>
+                <td>Medicine B</td>
+                <td>Sample entry</td>
+                <td>Dr. Rahul Mehta</td>
+                <td><span class="tag high">Confirm status</span></td>
+            </tr>
+        </table>
+        </div>
+    </div>
+</section>
+
+
+<!-- TIMELINE -->
+<section id="history" class="section">
+    <h1>Medical Timeline</h1>
+    <p class="muted">Your sample healthcare journey in chronological order.</p>
+    <br>
+
+    <div class="panel">
+        <div class="visit">
+            <h4>12 November 2026 – City Care Hospital</h4>
+            <p>General medicine consultation<br>Doctor: Dr. Ananya Sharma<br>Report: CBC</p>
+        </div>
+        <div class="visit">
+            <h4>20 August 2026 – Apollo Hospital</h4>
+            <p>Cardiology consultation<br>Doctor: Dr. Rahul Mehta<br>Report: Vitamin D test</p>
+        </div>
+        <div class="visit">
+            <h4>05 March 2026 – LifeLine Clinic</h4>
+            <p>General medicine consultation<br>Doctor: Dr. Priya Verma<br>Report: Thyroid Profile</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- EMERGENCY -->
+<section id="emergency" class="section">
+    <h1>Emergency Information</h1>
+    <p class="muted">Important information for emergency situations.</p>
+    <br>
+
+    <div class="panel">
+        <div class="profile-grid">
+            <div class="detail"><small>Emergency Contact</small><strong>Ramesh Sharma</strong></div>
+            <div class="detail"><small>Relationship</small><strong>Father</strong></div>
+            <div class="detail"><small>Contact Number</small><strong>+91 98765 12345</strong></div>
+            <div class="detail"><small>Blood Group</small><strong>B+</strong></div>
+            <div class="detail"><small>Known Allergies</small><strong>Not recorded</strong></div>
+            <div class="detail"><small>Medical Conditions</small><strong>Not recorded</strong></div>
+        </div>
+    </div>
+</section>
+
+<footer>
+    MediScan AI | Patient Health Intelligence Platform
+    <br><br>
+    Demonstration data only. Not a medical record or diagnosis.
+</footer>
+
+</main>
+</div>
+</div>
+
+
+<script>
+const patient = {
+    email: "patient@mediscan.com",
+    password: "patient123",
+    name: "Aarav Sharma"
+};
+
+function login(event) {
+    event.preventDefault();
+
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if(email === patient.email && password === patient.password) {
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("dashboard").style.display = "block";
+
+        document.querySelectorAll(".patientName").forEach(el => {
+            el.textContent = patient.name;
+        });
+
+        document.getElementById("headerName").textContent = patient.name;
+    } else {
+        alert("Incorrect email or password. Please try again.");
+    }
+}
+
+function logout() {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("loginPage").style.display = "flex";
+    document.getElementById("password").value = "";
+}
+
+function showSection(sectionId, button) {
+    document.querySelectorAll(".section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+
+    document.querySelectorAll(".sidebar button").forEach(btn => {
+        btn.classList.remove("active");
+    });
+
+    button.classList.add("active");
+}
+
+document.getElementById("reportFile").addEventListener("change", function() {
+    const file = this.files[0];
+
+    document.getElementById("fileName").textContent =
+        file ? "Selected file: " + file.name : "No file selected.";
+});
+</script>
+
+</body>
+</html>
