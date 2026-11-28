@@ -1,7 +1,7 @@
 # MediScan_AI
 MediScan_AI is a AI-powered personal health intelligence platform designed to simplify medical reports, organize patient health records, track health trends over time, and generate doctor-visit summaries. It aims to transform complex medical data into meaningful, understandable health insights through intelligent analysis and a multi-agent architecture.
 # MediScan AI – Personal Health Intelligence Platform
-https://api.vercel.com/v1/integrations/deploy/prj_HPDOsY7ZN5X5U3CEXo4tkuPps9xS/ZAZVZ77mbF
+
 
 **MediScan AI** is a healthcare-focused frontend prototype designed to help users organize their medical reports, understand recorded health parameters, track changes over time, and prepare for doctor consultations.
 
